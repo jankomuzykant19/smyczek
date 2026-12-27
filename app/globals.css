@@ -1,0 +1,177 @@
+:root {
+  --las: #14483a; --las-2: #0d3329; --tlo: #eef2ef; --karta: #fff; --tusz: #14211c; --tusz-2: #4f6058; --kreska: #d3dcd6; --zaznacz: #ffe7ae; --lakier: #b4560f;
+  --p0: #14211c; --p1: #1f63c9; --p2: #c9520a; --p3: #7a35d6; --p4: #c22a72;
+  --czysto: #1c7f52; --blisko: #a35b00; --inny: #b3261e;
+  --bok: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --zakladki: calc(env(safe-area-inset-bottom) + 62px);
+}
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--tlo); color-scheme: light; -webkit-text-size-adjust: 100%; }
+body { display: flex; flex-direction: column; min-height: 100dvh; color: var(--tusz); font: 400 18px/1.4 var(--tekst), system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+h1, h2, h3, b, strong { font-weight: 700; }
+button, a, label { touch-action: manipulation; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--lakier); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.ikona { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+header, main, footer, .kroki { width: 100%; padding-inline: max(var(--bok), calc(50% - 280px)); }
+header { display: flex; align-items: center; gap: 12px; padding-top: calc(env(safe-area-inset-top) + 12px); padding-bottom: 10px; }
+header > div { flex: 1; min-width: 0; }
+header h1 { font: 700 26px/1.15 var(--tytul), serif; text-wrap: balance; }
+header p { color: var(--tusz-2); font-size: 16px; }
+.powitanie { padding-top: calc(env(safe-area-inset-top) + 24px); }
+.powitanie h1 { font-size: 34px; }
+.powitanie p { font-size: 18px; margin-top: 4px; }
+main { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-block: 6px 20px; }
+footer { position: sticky; bottom: 0; z-index: 2; display: grid; gap: 10px; padding-top: 12px; padding-bottom: calc(env(safe-area-inset-bottom) + 14px); background: var(--tlo); border-top: 1px solid var(--kreska); }
+body:has(.zakladki) { padding-bottom: var(--zakladki); }
+body:has(.zakladki) footer { bottom: var(--zakladki); padding-bottom: 12px; }
+
+.zakladki { position: fixed; inset: auto 0 0; z-index: 3; height: var(--zakladki); padding: 0 max(8px, calc(50% - 240px)) env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(3, 1fr); background: var(--karta); border-top: 1px solid var(--kreska); view-transition-name: zakladki; }
+.zakladki a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 14px; color: var(--tusz-2); }
+.zakladki a[aria-current] { color: var(--las); font-weight: 700; }
+.zakladki .ikona { width: 27px; height: 27px; }
+
+.karta { background: var(--karta); border-radius: 18px; padding: 16px; }
+.glowny, .drugi { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 58px; padding: 8px 14px; border-radius: 16px; font-size: 18px; font-weight: 700; line-height: 1.15; text-align: center; text-wrap: balance; }
+.glowny { background: var(--las); color: #fff; }
+.glowny:active { background: var(--las-2); }
+.glowny:disabled { background: #cfd9d3; color: var(--tusz-2); }
+.drugi { background: var(--karta); box-shadow: inset 0 0 0 1.5px var(--kreska); }
+.drugi:active { background: #e4ebe6; }
+.rzad { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+.cichy { min-height: 44px; color: var(--tusz-2); text-decoration: underline; text-underline-offset: 3px; }
+.kwadrat { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--karta); }
+.kwadrat.wl { background: var(--las); color: #fff; }
+.blad { color: var(--inny); font-weight: 700; }
+.drobne { font-size: 16px; color: var(--tusz-2); }
+.sekcja { font-size: 18px; margin-top: 6px; }
+
+/* Start */
+.dalej { display: flex; align-items: center; gap: 12px; padding: 18px 18px 18px 20px; border-radius: 22px; background: var(--las); color: #dcebe4; }
+.dalej:active { background: var(--las-2); }
+.dalej span { flex: 1; } .dalej small { display: block; font-size: 15px; } .dalej b { display: block; font: 700 25px/1.2 var(--tytul), serif; color: #fff; }
+.dalej .ikona { width: 56px; height: 56px; padding: 13px; border-radius: 50%; background: #fff; color: var(--las); }
+.utwory, .frazy { display: grid; gap: 12px; }
+.utwor { position: relative; display: block; padding-bottom: 18px; }
+.utwor:active, .fraza:active { background: #f8faf8; }
+.utwor h2 { font: 700 23px/1.2 var(--tytul), serif; padding-right: 88px; }
+.utwor p { color: var(--tusz-2); font-size: 16px; }
+.utwor em { position: absolute; top: 16px; right: 16px; padding: 3px 10px; border-radius: 9px; background: var(--zaznacz); font-style: normal; font-size: 15px; font-weight: 700; }
+.postep { display: block; height: 6px; margin-top: 6px; border-radius: 3px; background: var(--tlo); overflow: hidden; }
+.postep i { display: block; height: 100%; border-radius: 3px; background: var(--czysto); }
+.instalacja { display: flex; align-items: center; gap: 12px; }
+.instalacja p { flex: 1; font-size: 16px; color: var(--tusz-2); } .instalacja b { display: block; color: var(--tusz); }
+.instalacja .drugi { width: auto; min-height: 48px; font-size: 16px; }
+
+/* Utwór */
+.nowosci { display: grid; gap: 12px; }
+.nowosc { display: flex; gap: 14px; align-items: center; }
+.nowosc > div { flex: 1; } .nowosc h3 { font-size: 20px; line-height: 1.2; margin-bottom: 4px; }
+.nowosc .gryf { width: 108px; flex: none; }
+.fraza { display: flex; align-items: center; gap: 12px; min-height: 72px; }
+.fraza > span:first-child { flex: 1; } .fraza small { display: block; font-size: 16px; color: var(--tusz-2); }
+.kropki { display: flex; gap: 5px; }
+.kropki i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--kreska); display: grid; place-items: center; }
+.kropki .jest { background: var(--czysto); border-color: var(--czysto); color: #fff; } .kropki .ikona { width: 16px; height: 16px; stroke-width: 3.2; }
+
+/* Pięciolinia */
+.pieciolinia { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.pieciolinia.prosta { margin: 2px 0; }
+.pieciolinia path, .pieciolinia circle { fill: var(--tusz); }
+.pieciolinia .linia { stroke: #8fa098; stroke-width: 1; } .pieciolinia .gruba { stroke: var(--tusz); stroke-width: 3; }
+.pieciolinia .nozka { stroke: var(--tusz); stroke-width: 1.3; }
+.pieciolinia text { font: 700 13px system-ui, sans-serif; text-anchor: middle; fill: var(--tusz); }
+.pieciolinia .sylaba { font: 400 13.5px var(--tekst), sans-serif; }
+.nuta[role] { cursor: pointer; } .nuta:focus-visible { outline: none; } .nuta:focus-visible .tlo { stroke: var(--lakier); stroke-width: 2; }
+.tlo { fill: transparent; transition: fill 0.1s; } .nuta.teraz .tlo { fill: var(--zaznacz); }
+.chwyt text { fill: #fff; } .chwyt rect { fill: var(--p0); }
+.chwyt.p0 rect { fill: var(--karta); stroke: var(--p0); stroke-width: 1.6; } .chwyt.p0 text { fill: var(--p0); }
+.chwyt.p1 rect { fill: var(--p1); } .chwyt.p2 rect { fill: var(--p2); } .chwyt.p3 rect { fill: var(--p3); } .chwyt.p4 rect { fill: var(--p4); }
+.ocena text { fill: #fff; } .pieciolinia .ocena circle { fill: var(--stan); }
+.czysto { --stan: var(--czysto); } .nisko, .wysoko { --stan: var(--blisko); } .inny { --stan: var(--inny); } .brak { --stan: #64756c; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; margin-bottom: 10px; }
+.legenda li { display: flex; align-items: center; gap: 6px; } .legenda b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--stan); color: #fff; font-size: 13px; }
+
+/* Gryf */
+.gryf { display: block; height: auto; user-select: none; -webkit-user-select: none; }
+.drewno { fill: #23201e; } .prozek, .podstawek { fill: #e3cfa9; } .pasek { stroke: #77706b; stroke-width: 2; stroke-dasharray: 3 4; }
+.struna { stroke: #b9b4ae; } .struna.wybrana { stroke: #ffd98a; }
+.gryf text { text-anchor: middle; font: 700 15px var(--tekst), sans-serif; fill: var(--tusz-2); }
+.gryf .litera.wybrana { fill: var(--tusz); font-size: 18px; } .gryf .podpis { font-weight: 400; font-size: 13px; }
+.kropka circle { fill: var(--k); stroke: #fff; stroke-width: 2.5; } .gryf .kropka text { font: 700 18px system-ui, sans-serif; fill: #fff; } /* bez przekreślonego zera */
+.kropka.p0 { --k: #23201e; } .kropka.p1 { --k: var(--p1); } .kropka.p2 { --k: var(--p2); } .kropka.p3 { --k: var(--p3); } .kropka.p4 { --k: var(--p4); }
+.chwyt-panel .kropka.cien circle { stroke: #8b857f; stroke-width: 1.5; fill: #3a3532; } .chwyt-panel .gryf .kropka.cien text { font-size: 14px; fill: #c9c3bd; }
+.nowosc .gryf .kropka.cien text { font-size: 16px; } .nowosc .gryf .litera { font-size: 18px; } .nowosc .gryf .podpis { font-size: 18px; } .gryf .podpis.jasny { fill: #fff; }
+.strzalka { fill: #ffd98a; animation: puls 0.9s ease-in-out infinite; } .dotyk { fill: transparent; cursor: pointer; }
+.smyczek { stroke: #8a4513; stroke-width: 5; } .wlosie { stroke: #f4ecd8; stroke-width: 4; } .kat { fill: none; stroke: var(--p2); stroke-width: 2.5; }
+
+/* Ćwiczenie */
+.kroki { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-bottom: 8px; }
+.kroki a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px; border-radius: 14px; font-size: 14.5px; line-height: 1.15; text-align: center; color: var(--tusz-2); }
+.kroki b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; background: #d8e1dc; color: var(--tusz); } .kroki b .ikona { width: 16px; height: 16px; stroke-width: 3.2; }
+.kroki a[aria-current] { background: var(--karta); color: var(--tusz); font-weight: 700; } .kroki a[aria-current] b { background: var(--las); color: #fff; }
+.zapis { padding: 10px 12px 8px; }
+/* Ekran ćwiczenia ma stałą wysokość: nuty przewijają się same, a gryf i przyciski są zawsze widoczne */
+body:has(.cwiczenie) { height: 100dvh; overflow: hidden; }
+.cwiczenie { min-height: 0; padding-bottom: 12px; } .cwiczenie .zapis { flex: 0 1 auto; min-height: 136px; max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain; }
+.cwiczenie .rada { flex: 0 1 auto; min-height: 150px; overflow-y: auto; }
+.chwyt-panel { flex: 1 1 280px; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(120px, 42%) 1fr; gap: 18px; align-items: center; }
+.chwyt-panel .gryf { width: 100%; height: 100%; max-height: 380px; }
+.opis-nuty strong { display: block; font: 700 68px/1 var(--tytul), serif; } .opis-nuty .p1 { color: var(--p1); } .opis-nuty .p2 { color: var(--p2); } .opis-nuty .p3 { color: var(--p3); } .opis-nuty .p4 { color: var(--p4); }
+.mowione { color: var(--tusz-2); font-size: 16px; } .opis-nuty p { margin-top: 12px; }
+.tempo { display: flex; gap: 10px; }
+.wybor { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 14px; background: #dbe4df; }
+.wybor button { min-height: 40px; border-radius: 11px; font-size: 16px; } .wybor [aria-pressed="true"] { background: var(--karta); font-weight: 700; }
+.wskazowka { text-align: center; color: var(--tusz-2); font-size: 17px; text-wrap: balance; } .wskazowka:empty { display: none; }
+.slysze { text-align: center; font-size: 22px; line-height: 1.2; min-height: 27px; }
+.wskaznik { position: relative; height: 44px; display: grid; grid-template-columns: 1fr 74px 1fr; align-items: center; border-radius: 14px; background: #dbe4df; font-size: 14px; color: var(--tusz-2); overflow: hidden; }
+.wskaznik span { text-align: center; } .wskaznik i { height: 100%; background: #b9d8c8; }
+.wskaznik b { position: absolute; top: 5px; bottom: 5px; width: 8px; margin-left: -4px; border-radius: 4px; background: var(--blisko); transition: left 0.09s linear; }
+.wskaznik.dobrze b { background: var(--czysto); } .wskaznik.dobrze i { background: #7fc9a4; }
+.rada h2 { font-size: 24px; line-height: 1.2; } .rada p { margin-top: 6px; } .rada .drobne { margin-top: 12px; }
+
+/* Stroik */
+.stroik { justify-content: center; }
+.struny { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.struny button { display: flex; flex-direction: column; align-items: center; padding: 0 4px 14px; border-radius: 18px; background: var(--karta); overflow: hidden; }
+.struny i { height: 110px; margin-bottom: 10px; background: #a9a39c; border-radius: 0 0 4px 4px; } .struny b { font: 700 38px/1 var(--tytul), serif; } .struny span { color: var(--tusz-2); }
+.struny .wybrana { background: var(--zaznacz); } .struny .wybrana i { background: var(--lakier); }
+.odczyt { display: grid; gap: 12px; text-align: center; min-height: 206px; align-content: start; } .odczyt h2 { font-size: 24px; line-height: 1.2; } .odczyt p { text-wrap: balance; }
+
+/* Film */
+.pole { display: grid; gap: 8px; font-weight: 700; }
+.pole select, form input { width: 100%; min-height: 54px; padding: 0 14px; border: 1.5px solid #8fa098; border-radius: 13px; background: var(--karta); font-size: 18px; font-weight: 400; }
+.porady { display: grid; gap: 12px; } .podglad { width: 100%; max-height: 52dvh; border-radius: 18px; background: #0b1512; } audio.podglad { background: none; }
+.prywatnosc { padding-inline: 4px; } .czeka { animation: puls 1.4s ease-in-out infinite; }
+form.karta { display: grid; gap: 10px; } form label { font-weight: 700; font-size: 20px; }
+.pochwala { margin: 0 0 14px !important; padding-bottom: 14px; border-bottom: 1px solid var(--kreska); } .zadanie { margin-top: 14px !important; padding: 12px 14px; border-radius: 13px; background: var(--zaznacz); } .zadanie b { display: block; }
+.technika { display: grid; gap: 14px; } .technika h3 { display: flex; justify-content: space-between; align-items: center; font-size: 18px; } .technika em { padding: 2px 10px; border-radius: 9px; background: var(--stan); color: #fff; font-style: normal; font-size: 14px; }
+.licznik { margin: 4px 0 8px; }
+.historia { padding: 4px 16px; margin-top: 8px; } .historia li + li { border-top: 1px solid var(--kreska); }
+.historia button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 0; text-align: left; } .historia span { flex: 1; font-size: 16px; color: var(--tusz-2); } .historia b { display: block; font-size: 18px; color: var(--tusz); } .historia em { font-style: normal; white-space: nowrap; }
+summary { min-height: 48px; display: flex; align-items: center; color: var(--tusz-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.kamera { position: fixed; inset: 0; z-index: 9; background: #000; color: #fff; }
+.kamera video { width: 100%; height: 100%; object-fit: contain; transform: scaleX(-1); }
+.kamera > p { position: absolute; top: calc(env(safe-area-inset-top) + 14px); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 8px 16px; border-radius: 12px; background: rgb(0 0 0 / 0.65); text-align: center; }
+.kamera .nagrywa::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 50%; background: #ff4b3e; animation: puls 1.2s infinite; }
+.odliczanie { position: absolute; inset: 0; display: grid; place-items: center; font: 700 170px/1 var(--tytul), serif; text-shadow: 0 4px 30px rgb(0 0 0 / 0.6); }
+.kamera-dol { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 20px var(--bok) calc(env(safe-area-inset-bottom) + 24px); background: linear-gradient(transparent, rgb(0 0 0 / 0.6)); }
+.kamera-dol .cichy { color: #fff; justify-self: start; }
+.migawka { width: 78px; height: 78px; border-radius: 50%; border: 5px solid #fff; background: #ff4b3e; background-clip: content-box; padding: 5px; } .migawka:disabled { opacity: 0.35; } .migawka.stop { background: #ff4b3e; background-clip: content-box; padding: 20px; }
+
+/* Niskie telefony: mniej ozdób, żeby cały gryf został na ekranie */
+@media (max-height: 700px) {
+  body:has(.cwiczenie) header { padding-top: calc(env(safe-area-inset-top) + 6px); padding-bottom: 6px; } body:has(.cwiczenie) h1 { font-size: 21px; }
+  .kroki b, .cwiczenie .mowione { display: none; } .kroki a { padding: 9px 2px; }
+  .cwiczenie { gap: 8px; padding-block: 2px 6px; } .opis-nuty strong { font-size: 42px; } .opis-nuty { font-size: 16px; line-height: 1.3; } .opis-nuty p { margin-top: 5px; }
+  body:has(.cwiczenie) footer { gap: 8px; padding-top: 8px; padding-bottom: calc(env(safe-area-inset-bottom) + 8px); } body:has(.cwiczenie) :is(.glowny, .drugi) { min-height: 50px; }
+}
+
+@keyframes puls { 50% { opacity: 0.45; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.16s; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
