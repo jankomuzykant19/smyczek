@@ -9,7 +9,16 @@ npm run dev                  # http://localhost:3400
 npm test
 ```
 
-Mikrofon, kamera i instalacja wymagają HTTPS, więc na telefonie testuj wersję z Vercela. Zmienne z `.env.local` wpisz też tam.
+Mikrofon, kamera i instalacja wymagają HTTPS, więc na telefonie testuj wersję z internetu.
+
+## Wdrożenie
+
+```bash
+npx wrangler@4 login   # raz, w przeglądarce
+npm run cloudflare     # buduje, wysyła i ustawia zmienne z .env.local
+```
+
+Na Cloudflare strona to same pliki z `out/`, a `/api/ocena` obsługuje `worker.ts`. Po tym poleceniu lokalne `npm start` wymaga ponownego `npm run build`. Vercel też działa bez zmian w kodzie, zmienne trzeba tam wpisać ręcznie.
 
 ## Jak dodać utwór
 
@@ -26,7 +35,7 @@ Znaki na pięciolinii obsługują krzyżyki. Utwór z bemolami przy kluczu trzeb
 | Co | Czym | Koszt |
 |---|---|---|
 | Wysokość dźwięków, rytm, przerwy | telefon (`lib/sluch.ts`), działa bez internetu | 0 |
-| Smyczek, lewa ręka, postawa, jedna rada i ćwiczenie | OpenAI `gpt-6.2-sol`: 8 zdjęć z filmu i pomiary | kilka centów za film |
+| Smyczek, lewa ręka, postawa, jedna rada i ćwiczenie | OpenAI `gpt-6.2-sol`: 8 zdjęć z filmu i pomiary | ok. 2 centy za film, najwyżej 6 |
 
 Film nie opuszcza telefonu. Postępy i oceny są w pamięci telefonu.
 

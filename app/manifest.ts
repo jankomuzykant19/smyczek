@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/", name: "Smyczek: nauka skrzypiec", short_name: "Smyczek", description: "Nauka gry na skrzypcach krok po kroku",
